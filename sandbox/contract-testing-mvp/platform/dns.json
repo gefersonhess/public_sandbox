@@ -1,0 +1,7 @@
+{
+  "users.internal": "users-service",
+  "billing.internal": "billing-service",
+  "orders.internal": "orders-service",
+  "inventory.internal": "inventory-service",
+  "shipping.internal": "shipping-service"
+}

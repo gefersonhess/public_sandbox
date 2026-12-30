@@ -1,0 +1,43 @@
+{
+  "service": "users-service",
+  "language": "go",
+  "provides": [
+    {
+      "method": "GET",
+      "path": "/users/{}",
+      "response": {
+        "type": "object",
+        "nullable": "no",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "id": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "name": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": "yes"
+          },
+          "tier": {
+            "type": "string",
+            "nullable": "no",
+            "enum": [
+              "BASIC",
+              "PREMIUM"
+            ]
+          }
+        }
+      },
+      "source": "main.go:34"
+    }
+  ],
+  "calls": [],
+  "unresolved": []
+}

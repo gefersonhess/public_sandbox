@@ -1,0 +1,86 @@
+{
+  "service": "billing-service",
+  "language": "go",
+  "provides": [
+    {
+      "method": "GET",
+      "path": "/invoices/{}",
+      "response": {
+        "type": "object",
+        "nullable": "no",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "customerName": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "issuedAt": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "orderId": {
+            "type": "string",
+            "nullable": "no"
+          }
+        }
+      },
+      "source": "main.go:46"
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "configKey": "ORDERS_URL",
+      "path": "/orders/{}",
+      "response": {
+        "type": "object",
+        "nullable": "no",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "id": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "total": {
+            "type": "string",
+            "nullable": "no"
+          }
+        }
+      },
+      "source": "clients.go:24"
+    },
+    {
+      "method": "GET",
+      "configKey": "USERS_URL",
+      "path": "/users/{}",
+      "response": {
+        "type": "object",
+        "nullable": "no",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": "no"
+          },
+          "name": {
+            "type": "string",
+            "nullable": "no"
+          }
+        }
+      },
+      "source": "clients.go:44"
+    }
+  ],
+  "unresolved": [
+    {
+      "method": "GET",
+      "reason": "base URL comes from parameter \"auditURL\" of notifyAudit",
+      "source": "clients.go:61"
+    }
+  ]
+}

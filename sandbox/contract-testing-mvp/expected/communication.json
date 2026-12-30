@@ -1,0 +1,19 @@
+{
+  "edges": [
+    {"id": "E1", "consumer": "billing-service", "provider": "orders-service", "method": "GET", "path": "/orders/{}", "fields": ["customerId", "id", "total"]},
+    {"id": "E2", "consumer": "billing-service", "provider": "users-service", "method": "GET", "path": "/users/{}", "fields": ["id", "name"]},
+    {"id": "E3", "consumer": "orders-service", "provider": "users-service", "method": "GET", "path": "/users/{}", "fields": ["id", "name", "phone"]},
+    {"id": "E4", "consumer": "orders-service", "provider": "inventory-service", "method": "GET", "path": "/inventory/{}", "fields": ["available", "sku"]},
+    {"id": "E5", "consumer": "shipping-service", "provider": "orders-service", "method": "GET", "path": "/orders/{}", "fields": ["id", "status"]}
+  ],
+  "unresolved": [
+    {"consumer": "billing-service", "method": "GET"}
+  ],
+  "findings": [
+    {"edge": "E1", "field": "customerId", "kind": "missing-field", "severity": "break"},
+    {"edge": "E1", "field": "total", "kind": "type-mismatch", "severity": "break"},
+    {"edge": "E3", "field": "phone", "kind": "nullability", "severity": "break"},
+    {"edge": "E4", "field": "sku", "kind": "nullability-unknown", "severity": "warning"},
+    {"edge": "E5", "field": "status", "kind": "enum-value", "severity": "break"}
+  ]
+}
