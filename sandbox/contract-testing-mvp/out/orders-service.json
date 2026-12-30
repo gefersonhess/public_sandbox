@@ -1,0 +1,172 @@
+{
+  "service" : "orders-service",
+  "language" : "kotlin",
+  "provides" : [ {
+    "method" : "GET",
+    "path" : "/orders/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "no",
+      "properties" : {
+        "clientId" : {
+          "type" : "string",
+          "nullable" : "no"
+        },
+        "id" : {
+          "type" : "string",
+          "nullable" : "no"
+        },
+        "items" : {
+          "type" : "array",
+          "nullable" : "no",
+          "items" : {
+            "type" : "object",
+            "nullable" : "no",
+            "properties" : {
+              "quantity" : {
+                "type" : "integer",
+                "nullable" : "no"
+              },
+              "sku" : {
+                "type" : "string",
+                "nullable" : "no"
+              }
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "nullable" : "no",
+          "enum" : [ "CANCELLED", "CREATED", "PAID", "SHIPPED" ]
+        },
+        "total" : {
+          "type" : "number",
+          "nullable" : "no"
+        }
+      }
+    },
+    "source" : "OrderController.kt:15"
+  }, {
+    "method" : "POST",
+    "path" : "/orders",
+    "request" : {
+      "type" : "object",
+      "nullable" : "no",
+      "properties" : {
+        "clientId" : {
+          "type" : "string",
+          "nullable" : "no"
+        },
+        "items" : {
+          "type" : "array",
+          "nullable" : "no",
+          "items" : {
+            "type" : "object",
+            "nullable" : "no",
+            "properties" : {
+              "quantity" : {
+                "type" : "integer",
+                "nullable" : "no"
+              },
+              "sku" : {
+                "type" : "string",
+                "nullable" : "no"
+              }
+            }
+          }
+        }
+      }
+    },
+    "response" : {
+      "type" : "object",
+      "nullable" : "no",
+      "properties" : {
+        "clientId" : {
+          "type" : "string",
+          "nullable" : "no"
+        },
+        "id" : {
+          "type" : "string",
+          "nullable" : "no"
+        },
+        "items" : {
+          "type" : "array",
+          "nullable" : "no",
+          "items" : {
+            "type" : "object",
+            "nullable" : "no",
+            "properties" : {
+              "quantity" : {
+                "type" : "integer",
+                "nullable" : "no"
+              },
+              "sku" : {
+                "type" : "string",
+                "nullable" : "no"
+              }
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "nullable" : "no",
+          "enum" : [ "CANCELLED", "CREATED", "PAID", "SHIPPED" ]
+        },
+        "total" : {
+          "type" : "number",
+          "nullable" : "no"
+        }
+      }
+    },
+    "source" : "OrderController.kt:19"
+  } ],
+  "calls" : [ {
+    "method" : "GET",
+    "configKey" : "inventory.url",
+    "path" : "/inventory/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "no",
+      "properties" : {
+        "available" : {
+          "type" : "integer",
+          "nullable" : "no",
+          "strictNull" : true
+        },
+        "sku" : {
+          "type" : "string",
+          "nullable" : "no",
+          "strictNull" : true
+        }
+      }
+    },
+    "source" : "Clients.kt#getStock"
+  }, {
+    "method" : "GET",
+    "configKey" : "users.url",
+    "path" : "/users/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "no",
+      "properties" : {
+        "id" : {
+          "type" : "string",
+          "nullable" : "no",
+          "strictNull" : true
+        },
+        "name" : {
+          "type" : "string",
+          "nullable" : "no",
+          "strictNull" : true
+        },
+        "phone" : {
+          "type" : "string",
+          "nullable" : "no",
+          "strictNull" : true
+        }
+      }
+    },
+    "source" : "Clients.kt#getUser"
+  } ],
+  "unresolved" : [ ]
+}

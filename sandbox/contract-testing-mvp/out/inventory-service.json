@@ -1,0 +1,29 @@
+{
+  "service" : "inventory-service",
+  "language" : "java",
+  "provides" : [ {
+    "method" : "GET",
+    "path" : "/inventory/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "unknown",
+      "properties" : {
+        "available" : {
+          "type" : "integer",
+          "nullable" : "no"
+        },
+        "sku" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        },
+        "warehouse" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        }
+      }
+    },
+    "source" : "InventoryController.java:11"
+  } ],
+  "calls" : [ ],
+  "unresolved" : [ ]
+}

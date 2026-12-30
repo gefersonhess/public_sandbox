@@ -1,0 +1,50 @@
+{
+  "service" : "shipping-service",
+  "language" : "java",
+  "provides" : [ {
+    "method" : "GET",
+    "path" : "/shipments/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "unknown",
+      "properties" : {
+        "carrier" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        },
+        "orderId" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        },
+        "trackingCode" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        }
+      }
+    },
+    "source" : "ShippingController.java:19"
+  } ],
+  "calls" : [ {
+    "method" : "GET",
+    "configKey" : "orders.url",
+    "path" : "/orders/{}",
+    "response" : {
+      "type" : "object",
+      "nullable" : "unknown",
+      "properties" : {
+        "id" : {
+          "type" : "string",
+          "nullable" : "unknown"
+        },
+        "status" : {
+          "type" : "string",
+          "nullable" : "unknown",
+          "strictEnum" : true,
+          "enum" : [ "CREATED", "PAID", "SHIPPED" ]
+        }
+      }
+    },
+    "source" : "OrdersClient.java:18"
+  } ],
+  "unresolved" : [ ]
+}
